@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #0b010d;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Slide System */
+        .slide {
+            position: absolute;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: all;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 42, 109, 0.5);
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #ffb3d1;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff2a5f, #ff7e40);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 42, 95, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 42, 95, 0.6);
+        }
+
+        /* Photo Heart Container */
+        #heart-scene {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: none; /* Triggered via JS */
+        }
+
+        .photo-node {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            /* Starts clustered in the center with 0 scale */
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Floating background hearts animation */
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide active" id="slide1">
+        <h1>Haiiii Saraa ✨</h1>
+        <p>Today is a very special day, and I wanted to make something unique just for you.</p>
+        <button class="btn" onclick="nextSlide(1, 2)">Click Me</button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <h1>Happyy Birthdayy Saraa! 🎂❤️</h1>
+        <p>Thank you for bringing so much happiness into my life. ilysmmm saraaa</p>
+        <button class="btn" onclick="startHeartScene()">Proceed to something special :D</button>
+    </div>
+
+    <div id="heart-scene"></div>
+
+    <script>
+        // 1. ADD YOUR GF'S PICTURE LINKS HERE
+        // It works best with roughly 30 to 50 image URLs (can be local files or links)
+        const photoUrls = [
+            "https://picsum.photos/200/200?random=1",
+            "https://picsum.photos/200/200?random=2",
+            "https://picsum.photos/200/200?random=3",
+            "https://picsum.photos/200/200?random=4",
+            "https://picsum.photos/200/200?random=5",
+            "https://picsum.photos/200/200?random=6",
+            "https://picsum.photos/200/200?random=7",
+            "https://picsum.photos/200/200?random=8",
+            "https://picsum.photos/200/200?random=9",
+            "https://picsum.photos/200/200?random=10",
+            "https://picsum.photos/200/200?random=11",
+            "https://picsum.photos/200/200?random=12",
+            "https://picsum.photos/200/200?random=13",
+            "https://picsum.photos/200/200?random=14",
+            "https://picsum.photos/200/200?random=15",
+            "https://picsum.photos/200/200?random=16",
+            "https://picsum.photos/200/200?random=17",
+            "https://picsum.photos/200/200?random=18",
+            "https://picsum.photos/200/200?random=19",
+            "https://picsum.photos/200/200?random=20",
+            "https://picsum.photos/200/200?random=21",
+            "https://picsum.photos/200/200?random=22",
+            "https://picsum.photos/200/200?random=23",
+            "https://picsum.photos/200/200?random=24",
+            "https://picsum.photos/200/200?random=25",
+            "https://picsum.photos/200/200?random=26",
+            "https://picsum.photos/200/200?random=27",
+            "https://picsum.photos/200/200?random=28",
+            "https://picsum.photos/200/200?random=29",
+            "https://picsum.photos/200/200?random=30"
+        ];
+
+        function nextSlide(current, next) {
+            document.getElementById(`slide${current}`).classList.remove('active');
+            document.getElementById(`slide${next}`).classList.add('active');
+        }
+
+        function startHeartScene() {
+            // Hide the last slide text
+            document.getElementById('slide2').classList.remove('active');
+            
+            // Show the container
+            const scene = document.getElementById('heart-scene');
+            scene.style.display = 'block';
+
+            const totalPhotos = photoUrls.length;
+            
+            // Generate photo HTML elements clustered at center
+            photoUrls.forEach((url, index) => {
+                const img = document.createElement('img');
+                img.src = url;
+                img.classList.add('photo-node');
+                scene.appendChild(img);
+
+                // Calculate mathematical Heart coordinates (Parametric Heart Equation)
+                // t goes from 0 to 2*PI
+                const t = (index / totalPhotos) * 2 * Math.PI;
+                
+                // Classic mathematical heart equations
+                const x = 16 * Math.sin(t) ** 3;
+                const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+
+                // Scale the heart coordinates depending on screen size
+                const multiplier = window.innerWidth < 500 ? 10 : 16; 
+                const targetX = x * multiplier;
+                // Inverting Y because web coordinates go down, but math graphs go up
+                const targetY = -y * multiplier; 
+
+                // Trigger animation with sequential staggering to make it look smooth
+                setTimeout(() => {
+                    img.style.transform = `translate(calc(-50% + ${targetX}px), calc(-50% + ${targetY}px)) scale(1)`;
+                }, index * 60); // 60ms delay per picture for a "drawing" effect
+            });
+        }
+    </script>
+</body>
+</html>
